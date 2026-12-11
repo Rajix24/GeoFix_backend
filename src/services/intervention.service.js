@@ -26,7 +26,7 @@ class InterventionService {
   }
 
   getMy(id) {
-    return Intervention.find({technicien: id})
+    return Intervention.find({ technicien: id })
       .populate({
         path: "client",
         match: { role: "Client" },
@@ -55,6 +55,20 @@ class InterventionService {
       runValidators: true,
     });
   }
+
+clientIntervention(id) {
+  return Intervention.find({ client: id })
+    .populate("client", "first_name last_name email role")
+    .populate("technicien", "first_name last_name email role")
+    .populate({
+      path: "site",
+      populate: {
+        path: "client",
+        select: "first_name last_name email role",
+      },
+    })
+    .sort({ createdAt: -1 });
+}
 
   deleteById(id) {
     return Intervention.findByIdAndDelete(id);

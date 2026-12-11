@@ -14,6 +14,9 @@ interventionRouter.put("/:id", InterventionController.update);
 interventionRouter.delete("/:id", InterventionController.delete);
 
 
+interventionRouter.get("/client/:id", InterventionController.clientInterventions)
+
+
 
 
 export default interventionRouter;

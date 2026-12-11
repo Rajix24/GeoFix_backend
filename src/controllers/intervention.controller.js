@@ -161,6 +161,19 @@ class InterventionController {
       return res.status(500).json({ message: "Could not delete intervention" });
     }
   };
+
+  clientInterventions = async (req, res)=>{
+        const {id} = req.params;
+      const interventions = await InterventionService.clientIntervention(id)
+      res.status(200).json({
+        message: "client intervention",
+        interventions: interventions
+      })
+
+  }
+
+
+
 }
 
 export default new InterventionController();
